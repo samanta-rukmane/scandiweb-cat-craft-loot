@@ -2,7 +2,6 @@ import { state } from "./state.js";
 import { ACHIEVEMENTS } from "../config/achievements.js";
 import { SKINS } from "../config/skins.js";
 import { showToast } from "../ui/toast.js";
-import { save } from "../storage/save.js";
 import { assetUrl } from "../config/paths.js";
 
 const STATS = {
@@ -19,43 +18,65 @@ export function getStat(name) {
   return STATS[name]?.() ?? 0;
 }
 
-function checkAchievements() {
-  const unlocked = [];
+// state.achievements holds the ids whose reward was already claimed.
+export function getAchievementState(achievement) {
+  const current = Math.min(getStat(achievement.stat), achievement.target);
+  const claimed = state.achievements.includes(achievement.id);
+  const completed = claimed || current >= achievement.target;
 
-  for (const a of ACHIEVEMENTS) {
-    if (state.achievements.includes(a.id)) {
-      continue;
-    }
-    if (getStat(a.stat) < a.target) {
-      continue;
-    }
-    state.achievements.push(a.id);
-    if (a.reward) {
-      for (const [key, amount] of Object.entries(a.reward)) {
-        state[key] += amount;
-      }
-    }
-    unlocked.push(a);
+  return {
+    current,
+    target: achievement.target,
+    claimed,
+    completed,
+    ready: completed && !claimed,
+  };
+}
+
+export function claimAchievement(id) {
+  const achievement = ACHIEVEMENTS.find((item) => item.id === id);
+
+  if (!achievement || !getAchievementState(achievement).ready) {
+    return { ok: false };
   }
 
-  return unlocked;
+  const reward = achievement.reward ?? {};
+
+  for (const [key, amount] of Object.entries(reward)) {
+    if (Number.isFinite(state[key])) state[key] += amount;
+  }
+
+  state.stats.totalTreats += reward.treats ?? 0;
+  state.achievements.push(achievement.id);
+
+  return { ok: true, reward };
 }
 
 const achievementSound = new Audio(assetUrl("/sounds/achievement.mp3"));
 achievementSound.volume = 1;
 
-export function notifyAchievements() {
-  const unlocked = checkAchievements();
+// ids that were already announced (or already waiting when the game loaded)
+let announced = null;
 
-  for (const a of unlocked) {
-    showToast("Achievement unlocked!", a.name);
+export function notifyAchievements() {
+  const ready = ACHIEVEMENTS.filter(
+    (achievement) => getAchievementState(achievement).ready,
+  );
+
+  if (announced === null) {
+    announced = new Set(ready.map((achievement) => achievement.id));
+    return;
+  }
+
+  for (const achievement of ready) {
+    if (announced.has(achievement.id)) continue;
+
+    announced.add(achievement.id);
+    showToast("Achievement unlocked!", achievement.name);
+
     achievementSound.currentTime = 0;
     achievementSound.play().catch((error) => {
       console.warn("Could not play achievement sound:", error);
     });
-  }
-
-  if (unlocked.length > 0) {
-    save();
   }
 }

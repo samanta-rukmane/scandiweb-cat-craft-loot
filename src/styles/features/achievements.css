@@ -1,104 +1,317 @@
-/* light dialog theme (.achievement-item is not used in JS anymore) */
-.achievements-dialog {
-  width: min(600px, calc(100% - 40px));
-  max-height: 80vh;
-  padding: 0;
-  overflow: hidden;
+/* Achievements page */
+
+/* heading badge */
+.badge-petal {
+  background: var(--petal-soft);
+  color: var(--raspberry);
 }
 
-.achievements-content {
-  display: flex;
-  flex-direction: column;
-  max-height: 80vh;
-  overflow: hidden;
+[data-view="achievements"] {
+  /* approximate colors taken from the screenshot, not from design tokens */
+  --gold: #f0d8a0;
+  --gold-dark: #a9742f;
+
   position: relative;
 }
 
-.achievements-header {
+/* Banner */
+[data-view="achievements"] .ach-banner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 20px 24px;
-  background: var(--paper);
-  border-bottom: 2px solid var(--accent);
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--gold);
 }
 
-.achievements-header h2 {
-  margin: 0;
-  color: var(--brown);
-  font-size: 24px;
-}
-
-.achievements-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px 24px;
-  overflow-y: auto;
-}
-
-@media (max-width: 480px) {
-  .achievements-dialog {
-    width: calc(100% - 24px);
-  }
-
-  .achievements-header {
-    padding: 16px;
-  }
-
-  .achievements-header h2 {
-    font-size: 20px;
-  }
-
-  .achievements-list {
-    padding: 16px;
-  }
-}
-
-/* dark cards that JS actually uses (#achievementsList overrides the class above) */
-#achievementsList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 350px;
-  overflow-y: auto;
-  margin-top: 15px;
-}
-
-.achievement-card {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 10px 15px;
-  background: #2a2a2a;
-  border: 2px solid #444;
-  border-radius: 8px;
-  opacity: 0.6;
-  transition: all 0.2s ease;
-}
-
-.achievement-card.unlocked {
-  opacity: 1;
-  border-color: var(--accent);
-  background: #382c1e;
-}
-
-.achievement-img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
+[data-view="achievements"] .ach-banner-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
   image-rendering: pixelated;
-  flex-shrink: 0;
 }
 
-.achievement-info {
-  font-weight: bold;
+[data-view="achievements"] .ach-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-view="achievements"] .ach-banner-text h2 {
+  margin: 0 0 6px;
+  color: var(--cocoa);
+  font-family: var(--font-display);
   font-size: 16px;
-  color: #fff;
+  font-weight: 700;
 }
 
-.achievement-text {
-  font-size: 13px;
-  color: #ccc;
+[data-view="achievements"] .ach-banner-text p {
+  margin: 0;
+  color: var(--cocoa-muted);
+  font-size: 12px;
+}
+
+[data-view="achievements"] .ach-banner-progress {
+  display: flex;
+  flex: 0 0 50%;
+  max-width: 576px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-view="achievements"] .ach-banner-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--cocoa);
+  font-size: 11px;
+}
+
+[data-view="achievements"] .ach-banner-head strong {
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+[data-view="achievements"] .ach-banner .ach-bar {
+  background: rgb(255 255 255 / 55%);
+}
+
+[data-view="achievements"] .ach-banner .ach-fill {
+  background: var(--gold-dark);
+}
+
+/* Tabs */
+[data-view="achievements"] .ach-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+[data-view="achievements"] .ach-tab {
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--cocoa-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+[data-view="achievements"] .ach-tab:hover {
+  color: var(--cocoa);
+}
+
+[data-view="achievements"] .ach-tab:focus-visible {
+  outline: 2px solid var(--raspberry);
+  outline-offset: 2px;
+}
+
+[data-view="achievements"] .ach-tab.active {
+  background: var(--cocoa);
+  color: var(--surface);
+}
+
+/* Grid */
+[data-view="achievements"] .ach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+[data-view="achievements"] .ach-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 35px 20px;
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--radius-md);
+  color: var(--cocoa-muted);
+  text-align: center;
+}
+
+/* Card */
+[data-view="achievements"] .ach-card {
+  display: flex;
+  min-width: 0;
+  min-height: 217px;
+  flex-direction: column;
+  padding: 20px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+[data-view="achievements"] .ach-card[data-status="ready"] {
+  border-color: rgb(173 82 109 / 60%);
+  background: var(--petal-soft);
+}
+
+[data-view="achievements"] .ach-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+[data-view="achievements"] .ach-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--gold);
+}
+
+[data-view="achievements"] .ach-card[data-status="claimed"] .ach-icon {
+  background: var(--sage);
+}
+
+[data-view="achievements"] .ach-icon img {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+
+[data-view="achievements"] .ach-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+[data-view="achievements"] .ach-name {
+  margin: 0;
+  color: var(--cocoa);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+[data-view="achievements"] .ach-status {
+  color: var(--cocoa-muted);
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+[data-view="achievements"] .ach-card[data-status="claimed"] .ach-status {
+  color: var(--green);
+}
+
+[data-view="achievements"] .ach-card[data-status="ready"] .ach-status {
+  color: var(--raspberry);
+}
+
+[data-view="achievements"] .ach-desc {
+  margin: 0 0 14px;
+  color: var(--cocoa-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Progress bar (also used in the banner) */
+[data-view="achievements"] .ach-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--track);
+}
+
+[data-view="achievements"] .ach-fill {
+  width: 0;
+  height: 100%;
+  background: var(--raspberry);
+}
+
+[data-view="achievements"] .ach-card[data-status="claimed"] .ach-fill {
+  background: var(--green);
+}
+
+[data-view="achievements"] .ach-count {
+  margin-top: 9px;
+  color: var(--cocoa-muted);
+  font-family: var(--font-display);
+  font-size: 10px;
+}
+
+/* Footer: reward and button */
+[data-view="achievements"] .ach-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+[data-view="achievements"] .ach-reward {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-view="achievements"] .ach-reward-label {
+  color: var(--cocoa-muted);
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+[data-view="achievements"] .ach-footer .btn-primary,
+[data-view="achievements"] .ach-footer .btn-secondary,
+[data-view="achievements"] .ach-footer .btn-equipped {
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+[data-view="achievements"] .ach-footer .btn-secondary:disabled {
+  border-color: var(--border-soft);
+  background: var(--track);
+  box-shadow: none;
+  color: var(--cocoa-muted);
+  cursor: not-allowed;
+}
+
+[data-view="achievements"] .btn-equipped {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgb(101 124 80 / 35%);
+  border-radius: var(--radius-sm);
+  background: var(--sage);
+  box-shadow: 0 3px 0 rgb(101 124 80 / 25%);
+  color: var(--green);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  cursor: default;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  [data-view="achievements"] .ach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  [data-view="achievements"] .ach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  [data-view="achievements"] .ach-banner {
+    flex-wrap: wrap;
+  }
+
+  [data-view="achievements"] .ach-banner-progress {
+    flex: 1 1 100%;
+    max-width: none;
+  }
 }

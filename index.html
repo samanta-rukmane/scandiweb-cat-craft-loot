@@ -95,7 +95,7 @@
           <span class="nav-icon" data-icon="shop"></span>Shop
         </button>
 
-        <button type="button" id="openAchievementsBtn" class="nav-item">
+        <button type="button" id="openAchievementsBtn" class="nav-item" data-nav="achievements">
           <span class="nav-icon" data-icon="achievements"></span>Achievements
         </button>
 
@@ -416,6 +416,50 @@
 
       <img class="hidden-secret-cat" data-cat-id="secret_8" alt="Secret Cat" />
     </section>
+
+    <section class="game" data-view="achievements" hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Look at you, making pawgress.</h1>
+          <p>Every click, every cat, every cozy upgrade counts. Pick up a little reward along the way.</p>
+        </div>
+        <div class="badge badge-petal" id="achClaimBadge" hidden></div>
+      </div>
+
+      <div class="ach-banner">
+        <img class="ach-banner-icon" src="./icons/achievements.svg" alt="" />
+        <div class="ach-banner-text">
+          <h2>Tiny steps. Lovely rewards.</h2>
+          <p id="achBannerText">0 milestones completed, and plenty more to purr-sue.</p>
+        </div>
+        <div class="ach-banner-progress">
+          <div class="ach-banner-head">
+            <span>Your achievement collection</span>
+            <strong id="achBannerCount">0 / 0</strong>
+          </div>
+          <div class="ach-bar"><div class="ach-fill" id="achBannerFill"></div></div>
+        </div>
+      </div>
+
+      <div class="ach-tabs" id="achTabs">
+        <button type="button" class="ach-tab active" data-filter="all" aria-pressed="true">
+          All achievements · <span data-ach-count="all">0</span>
+        </button>
+        <button type="button" class="ach-tab" data-filter="ready" aria-pressed="false">
+          Ready to claim · <span data-ach-count="ready">0</span>
+        </button>
+        <button type="button" class="ach-tab" data-filter="progress" aria-pressed="false">
+          In progress · <span data-ach-count="progress">0</span>
+        </button>
+        <button type="button" class="ach-tab" data-filter="completed" aria-pressed="false">
+          Completed · <span data-ach-count="completed">0</span>
+        </button>
+      </div>
+
+      <div class="ach-grid" id="achGrid"></div>
+
+      <img class="hidden-secret-cat" data-cat-id="secret_9" alt="Secret Cat" />
+    </section>
     </div>
 
     <dialog id="craftConfirmDialog" class="modal craft-confirm-dialog">
@@ -459,30 +503,6 @@
       </p>
 
       <button type="button" id="offlineCloseBtn" class="btn">Nice!</button>
-    </dialog>
-
-    <dialog id="achievementsDialog" class="modal achievements-dialog">
-      <div class="achievements-content">
-        <img
-          class="hidden-secret-cat"
-          data-cat-id="secret_9"
-          alt="Secret Cat"
-        />
-        <header class="achievements-header">
-          <h2>Achievements</h2>
-
-          <button
-            type="button"
-            id="achievementsCloseBtn"
-            class="btn close-btn"
-            aria-label="Close achievements"
-          >
-            &times;
-          </button>
-        </header>
-
-        <div id="achievementsList" class="achievements-list"></div>
-      </div>
     </dialog>
 
     <div id="toastContainer" class="toast-container" popover="manual"></div>

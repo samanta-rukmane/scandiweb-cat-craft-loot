@@ -12,8 +12,7 @@ import { initShop } from "./ui/shop.js";
 import { initDailyList } from "./ui/daily/dailyRewards.js";
 import { initDailyModal } from "./ui/daily/dailyModal.js";
 import { notifyAchievements } from "./core/achievements.js";
-import { initAchievementsList } from "./ui/achievements/achievementsList.js";
-import { initAchievementsModal } from "./ui/achievements/achievemenetsModal.js";
+import { initAchievementsPage } from "./ui/achievements/achievementsPage.js";
 import { initInstructions } from "./ui/instructions.js";
 import { initLootboxFlow } from "./loot/lootboxFlow.js";
 import { initEquipSkin, applyEquippedSkin } from "./ui/skins/equipSkin.js";
@@ -64,8 +63,7 @@ initShop(render);
 
 initSkinsPage(render);
 
-initAchievementsList();
-initAchievementsModal();
+initAchievementsPage(render);
 initCatAnimation();
 initUfoEvent(render);
 initContainerItems();
