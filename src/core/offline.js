@@ -1,7 +1,8 @@
-import { state } from "../core/state.js";
+import { state } from "./state.js";
 import { MAXOFFLINETIME } from "../config/balance.js";
 import { getCps } from "./economy.js";
 import { DAILY_REWARDS } from "../config/dailyrewards.js";
+import { openFreeBox } from "../loot/lootBox.js";
 
 export function applyOfflineGains() {
   const now = Date.now();
@@ -10,11 +11,10 @@ export function applyOfflineGains() {
     state.lastSeen = now;
   }
 
-  let gained;
-  let rawSeconds = (now - state.lastSeen) / 1000;
+  const rawSeconds = (now - state.lastSeen) / 1000;
   const elapsed = Math.min(Math.max(0, rawSeconds), MAXOFFLINETIME);
 
-  gained = elapsed * getCps();
+  const gained = elapsed * getCps();
   state.treats += gained;
   state.stats.totalTreats += gained;
 
@@ -31,48 +31,45 @@ export function claimDaily() {
   if (!canClaimDaily()) {
     return { ok: false };
   }
-  const yesterday = dateString(-1);
-  const now = dateString();
 
-  if (state.lastDailyClaim === yesterday) {
-    state.dailyStreak += 1;
-  } else {
-    state.dailyStreak = 1;
+  const streak =
+    state.lastDailyClaim === dateString(-1) ? state.dailyStreak + 1 : 1;
+  const reward = DAILY_REWARDS[(streak - 1) % DAILY_REWARDS.length];
+
+  // The mystery box is opened first: if it cannot be opened right now,
+  // nothing is changed and the day stays unclaimed.
+  let box = null;
+
+  if (reward.box) {
+    box = openFreeBox();
+
+    if (!box.ok) {
+      return { ok: false, reason: "box-busy" };
+    }
   }
-  const reward = DAILY_REWARDS[(state.dailyStreak - 1) % DAILY_REWARDS.length];
 
-
-  // - DELETE -
-  // for (const [key, value] of Object.entries(reward)) {
-  //   state[key] += value;
-  // }
-  // - ADD -
   for (const [key, value] of Object.entries(reward)) {
     if (Number.isFinite(state[key])) state[key] += value;
   }
+
   state.stats.totalTreats += reward.treats ?? 0;
-  // - - - -
-  state.lastDailyClaim = now;
-  return { ok: true, reward, streak: state.dailyStreak };
+
+  state.dailyStreak = streak;
+  state.lastDailyClaim = dateString();
+
+  return { ok: true, reward, streak, box };
 }
-//   - DELETE -
-// const DEBUG_OFFSET = 1;
-// function dateString(offsetDays = 0) {
-//   const d = new Date();
-//   d.setDate(d.getDate() + offsetDays + DEBUG_OFFSET);
-//   return d.toISOString().slice(0, 10);
-// }
-//   - ADD -
+
 function dateString(offsetDays = 0) {
   const d = new Date();
   d.setDate(d.getDate() + offsetDays);
+
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
+
   return `${y}-${m}-${day}`;
 }
-// - - - - -
-
 
 export function checkDailyCount() {
   const today = dateString();

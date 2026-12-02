@@ -8,6 +8,7 @@ import { refreshSkinsPage } from "./skins/skinsPage.js";
 import { renderBoxPage } from "./lootbox/boxPage.js";
 import { refreshShop } from "./shop.js";
 import { refreshAchievementsPage } from "./achievements/achievementsPage.js";
+import { refreshDailyPage } from "./daily/dailyPage.js";
 
 export function render() {
   document.getElementById("hudTreats").textContent = Math.floor(
@@ -54,4 +55,5 @@ export function render() {
   refreshSkinsPage();
   refreshShop();
   refreshAchievementsPage();
+  refreshDailyPage();
 }

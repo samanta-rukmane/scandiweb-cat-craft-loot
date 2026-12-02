@@ -99,7 +99,7 @@
           <span class="nav-icon" data-icon="achievements"></span>Achievements
         </button>
 
-        <button type="button" id="openDailyBtn" class="nav-item">
+        <button type="button" id="openDailyBtn" class="nav-item" data-nav="daily">
           <span class="nav-icon" data-icon="daily"></span>Daily Rewards
           <span class="nav-dot" id="dailyDot" hidden></span>
         </button>
@@ -460,6 +460,55 @@
 
       <img class="hidden-secret-cat" data-cat-id="secret_9" alt="Secret Cat" />
     </section>
+
+    <section class="game" data-view="daily" hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Good to see you, littlewhisker.</h1>
+          <p>A small thank-you for spending a little time in your cozy corner.</p>
+        </div>
+        <div class="badge badge-sage" id="dailyBadge" hidden></div>
+      </div>
+
+      <div class="daily-hero">
+        <div class="daily-hero-text">
+          <span class="daily-hero-tag" id="dailyHeroTag"></span>
+          <h2 class="daily-hero-title" id="dailyHeroTitle"></h2>
+          <button type="button" id="dailyClaimBtn" class="btn-primary daily-claim">
+            <img id="dailyClaimIcon" class="btn-icon" src="./icons/dust.svg" alt="" />
+            <span id="dailyClaimText">Claim</span>
+          </button>
+        </div>
+        <img class="daily-hero-icon" id="dailyHeroIcon" src="./icons/daily.svg" alt="" />
+      </div>
+
+      <div class="cards-heading">
+        <h2>Seven days of small delights</h2>
+        <span id="dailyProgressText">0 of 7 rewards collected</span>
+      </div>
+
+      <div class="daily-days" id="dailyDays"></div>
+
+      <div class="daily-bottom">
+        <div class="daily-routine">
+          <h2>A lovely little routine</h2>
+          <p>
+            Collect today's reward, then come back for the next day in the
+            sequence. Treats, dust, and a mystery box are waiting.
+          </p>
+          <div class="daily-bar"><div class="daily-bar-fill" id="dailyRoutineFill"></div></div>
+        </div>
+
+        <div class="daily-teaser">
+          <img class="daily-teaser-icon" src="./icons/box.svg" alt="" />
+          <div>
+            <span class="daily-teaser-tag">Waiting on day 07</span>
+            <h2>A box full of possibility.</h2>
+            <p>Finish the week with a surprise skin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
     </div>
 
     <dialog id="craftConfirmDialog" class="modal craft-confirm-dialog">
@@ -482,16 +531,6 @@
     <dialog id="adDialog" class="modal">
       <video id="adVideo" src="./ad.webm" muted playsinline></video>
       <p>Watching ad...</p>
-    </dialog>
-
-    <dialog id="dailyRewardDialog" class="modal">
-      <h2>Daily reward</h2>
-
-      <div id="dailyRewardList"></div>
-
-      <button type="button" id="claimDailyButton" class="btn">Claim</button>
-
-      <button type="button" id="dailyRewardCloseBtn" class="btn">Close</button>
     </dialog>
 
     <dialog id="offlineDialog" class="modal">

@@ -9,8 +9,7 @@ import { initSkinsPage } from "./ui/skins/skinsPage.js";
 import { applyOfflineGains } from "./core/offline.js";
 import { initAdModal } from "./ui/adModal.js";
 import { initShop } from "./ui/shop.js";
-import { initDailyList } from "./ui/daily/dailyRewards.js";
-import { initDailyModal } from "./ui/daily/dailyModal.js";
+import { initDailyPage } from "./ui/daily/dailyPage.js";
 import { notifyAchievements } from "./core/achievements.js";
 import { initAchievementsPage } from "./ui/achievements/achievementsPage.js";
 import { initInstructions } from "./ui/instructions.js";
@@ -105,8 +104,7 @@ document
   );
 
 
-initDailyList();
-initDailyModal(() => {
+initDailyPage(() => {
   render();
   notifyAchievements();
 });

@@ -71,3 +71,13 @@ export function claimReward() {
   state.stats.boxesOpened += 1;
   return { ok: true, id, duplicate, dust };
 }
+
+
+export function openFreeBox() {
+  if (state.pendingReward) {
+    return { ok: false };
+  }
+
+  state.pendingReward = rollSkin();
+  return claimReward();
+}

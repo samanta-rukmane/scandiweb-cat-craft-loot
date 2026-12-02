@@ -107,7 +107,6 @@
 }
 
 @media (max-width: 380px) {
-  #dailyRewardDialog,
   #adDialog {
     padding: 15px;
   }
