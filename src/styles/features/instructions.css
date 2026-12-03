@@ -1,108 +1,175 @@
-.instructions-button {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 2000;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 2px solid #777;
-  border-radius: 50%;
-  background: #333;
-  font-size: 22px;
-  font-weight: bold;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
+/* Instructions page */
 
-.instructions-button:hover {
-  background: #555;
-  transform: scale(1.08);
-}
-
-.instructions-button:focus-visible {
-  outline: 3px solid #f0c674;
-  outline-offset: 3px;
-}
-
-@media (max-width: 750px) {
-  .instructions-button {
-    top: 12px;
-    left: 12px;
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
-  }
-}
-
-.instructions-dialog {
-  width: min(500px, calc(100% - 40px));
-  max-width: 500px;
-  max-height: 85vh;
-  padding: 0;
-  overflow: hidden;
-}
-
-.instructions-content {
-  display: flex;
-  flex-direction: column;
-  max-height: 85vh;
+[data-view="instructions"] {
   position: relative;
 }
 
-.instructions-header {
+/* Banner */
+[data-view="instructions"] .guide-banner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 22px;
-  border-bottom: 1px solid #573101;
+  gap: 28px;
+  padding: 23px 30px;
+  border: 1.5px solid rgb(101 124 80 / 35%);
+  border-radius: var(--radius-lg);
+  background: var(--sage);
 }
 
-.instructions-header h2 {
-  margin: 0;
-  font-size: 24px;
+[data-view="instructions"] .guide-banner-cat {
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
-.instructions-body {
-  padding: 8px 22px 20px;
-  overflow-y: auto;
+[data-view="instructions"] .guide-banner-text {
+  flex: 1;
+  min-width: 0;
 }
 
-.instructions-body h3 {
-  margin: 20px 0 6px;
-  color: #bd8921;
+[data-view="instructions"] .guide-banner-text h2 {
+  margin: 0 0 8px;
+  color: var(--cocoa);
+  font-family: var(--font-display);
   font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
 }
 
-.instructions-body p {
-  margin: 8px 0;
-  color: #050505;
-  font-size: 17px;
+[data-view="instructions"] .guide-banner-text p {
+  margin: 0;
+  color: var(--green);
+  font-size: 12px;
   line-height: 1.6;
 }
 
-.start-playing-btn {
-  align-self: center;
-  min-width: 160px;
-  margin: 0 22px 22px;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+[data-view="instructions"] .guide-back {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 13px;
 }
 
-.start-playing-btn:hover {
-  transform: translateY(-2px);
+/* Guide cards */
+[data-view="instructions"] .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.start-playing-btn:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 3px;
+[data-view="instructions"] .guide-card {
+  min-height: 219px;
+  padding: 20px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+[data-view="instructions"] .guide-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+[data-view="instructions"] .guide-card-head img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+[data-view="instructions"] .guide-card-head span {
+  color: var(--raspberry);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+[data-view="instructions"] .guide-card h2 {
+  margin: 0 0 14px;
+  color: var(--cocoa);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+[data-view="instructions"] .guide-card p {
+  margin: 0;
+  color: var(--cocoa-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Icon legend */
+[data-view="instructions"] .guide-icons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+[data-view="instructions"] .guide-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+[data-view="instructions"] .guide-icon img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+[data-view="instructions"] .guide-icon h3 {
+  margin: 0 0 6px;
+  color: var(--cocoa);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+[data-view="instructions"] .guide-icon p {
+  margin: 0;
+  color: var(--cocoa-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  [data-view="instructions"] .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-view="instructions"] .guide-icons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  [data-view="instructions"] .guide-grid,
+  [data-view="instructions"] .guide-icons {
+    grid-template-columns: 1fr;
+  }
+
+  [data-view="instructions"] .guide-banner {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  [data-view="instructions"] .guide-banner-cat {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  [data-view="instructions"] .guide-back {
+    width: 100%;
+  }
 }

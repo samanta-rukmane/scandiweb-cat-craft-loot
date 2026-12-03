@@ -104,7 +104,7 @@
           <span class="nav-dot" id="dailyDot" hidden></span>
         </button>
 
-        <button type="button" id="openInstructionsBtn" class="nav-item">
+        <button type="button" id="openInstructionsBtn" class="nav-item" data-nav="instructions">
           <span class="nav-icon" data-icon="instructions"></span>Instructions
         </button>
 
@@ -509,6 +509,147 @@
         </div>
       </div>
     </section>
+
+    <section class="game" data-view="instructions" hidden>
+      <div class="page-heading">
+        <div>
+          <h1>No rush. Just cats.</h1>
+          <p>Everything you need to make yourself at home in Cat Craft &amp; Loot.</p>
+        </div>
+        <div class="badge badge-sage">
+          <span>A SMALL GUIDE TO BIG PURRS</span>
+        </div>
+      </div>
+
+      <div class="guide-banner">
+        <img class="guide-banner-cat" src="./icons/cat.svg" alt="" />
+        <div class="guide-banner-text">
+          <h2>Click. Collect. Make it cozy.</h2>
+          <p>
+            Start with your cat, build up your generators, and grow a collection
+            of tiny companions. The whole little world is one sidebar away.
+          </p>
+        </div>
+        <button type="button" id="instructionsBackBtn" class="btn-primary guide-back">
+          Back to my cozy corner →
+        </button>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <div class="guide-card-head">
+            <img src="./icons/home.svg" alt="" />
+            <span>The main game</span>
+          </div>
+          <h2>A click for a treat</h2>
+          <p>
+            Click the big cat in your cozy corner to earn treats. Your treat
+            balance stays visible at the top. Keep an eye on the energy bar and
+            the separate rage progress.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-card-head">
+            <img src="./icons/skins.svg" alt="" />
+            <span>Toy · Bowl · Bed</span>
+          </div>
+          <h2>Let the cozy do the work</h2>
+          <p>
+            Your three generators produce treats automatically. Each card shows
+            its level, production, and next upgrade cost. Spend treats to
+            upgrade your favorites.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-card-head">
+            <img src="./icons/dust.svg" alt="" />
+            <span>My Skins</span>
+          </div>
+          <h2>Find your favorite coat</h2>
+          <p>
+            Browse your collection and equip an owned skin to change your cat’s
+            look. Open loot boxes to get new skins, or craft one with dust.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-card-head">
+            <img src="./icons/box.svg" alt="" />
+            <span>Open box · Shop</span>
+          </div>
+          <h2>A shop &amp; a little surprise</h2>
+          <p>
+            Open a loot box with energy to reveal a skin. Visit the Shop to buy
+            new backgrounds. Every purchase shows its price before you buy.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-card-head">
+            <img src="./icons/achievements.svg" alt="" />
+            <span>Achievements · Daily Rewards</span>
+          </div>
+          <h2>Celebrate the little things</h2>
+          <p>
+            Check your achievement progress and claim completed rewards. Daily
+            Rewards follow a day-by-day sequence, with today’s gift highlighted
+            and future days locked.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-card-head">
+            <img src="./icons/cat.svg" alt="" />
+            <span>Secret cats</span>
+          </div>
+          <h2>Follow a curious little clue</h2>
+          <p>
+            Secret cats stay silhouetted until discovered. Open the Secret tab
+            in My Skins to read their mystery clues, track your progress, and
+            spend dust on a hint when you want a gentle nudge.
+          </p>
+        </article>
+      </div>
+
+      <div class="cards-heading">
+        <h2>Know your little icons</h2>
+      </div>
+
+      <div class="guide-icons">
+        <div class="guide-icon">
+          <img src="./icons/treats.svg" alt="" />
+          <div>
+            <h3>Treats</h3>
+            <p>Your main currency, spent on upgrades.</p>
+          </div>
+        </div>
+        <div class="guide-icon">
+          <img src="./icons/dust.svg" alt="" />
+          <div>
+            <h3>Dust</h3>
+            <p>For crafting skins, backgrounds, skills and mystery hints.</p>
+          </div>
+        </div>
+        <div class="guide-icon">
+          <img src="./icons/energy.svg" alt="" />
+          <div>
+            <h3>Energy</h3>
+            <p>Spent on loot boxes. It refills over time.</p>
+          </div>
+        </div>
+        <div class="guide-icon">
+          <img src="./icons/rage.svg" alt="" />
+          <div>
+            <h3>Rage</h3>
+            <p>Fills as you click. When it is full, your clicks get a big boost.</p>
+          </div>
+        </div>
+      </div>
+
+      <img class="hidden-secret-cat" data-cat-id="secret_10" alt="Secret Cat" />
+    </section>
     </div>
 
     <dialog id="craftConfirmDialog" class="modal craft-confirm-dialog">
@@ -545,73 +686,6 @@
     </dialog>
 
     <div id="toastContainer" class="toast-container" popover="manual"></div>
-
-    <dialog id="instructionsDialog" class="modal instructions-dialog">
-      <div class="instructions-content">
-        <img
-          class="hidden-secret-cat"
-          data-cat-id="secret_10"
-          alt="Secret Cat"
-        />
-        <div class="instructions-header">
-          <h2>How to Play</h2>
-
-          <button
-            type="button"
-            id="closeInstructionsBtn"
-            class="btn close-btn"
-            aria-label="Close instructions"
-          >
-            &times;
-          </button>
-        </div>
-
-        <div class="instructions-body">
-          <p>
-            Welcome to Cat Clicker! Take care of your cat and collect treats.
-          </p>
-
-          <h3>Collect Treats</h3>
-          <p>
-            Click your cat to earn treats. Each click gives you treats according
-            to your current treats-per-click level.
-          </p>
-
-          <h3>Buy Upgrades</h3>
-          <p>Purchase clicker upgrades to earn more treats with every click.</p>
-
-          <h3>Cat Generators</h3>
-          <p>
-            Buy toys, bowls, and beds to generate treats automatically over
-            time. Each generator produces a different amount of treats per
-            second.
-          </p>
-
-          <h3>Open Loot Boxes</h3>
-          <p>
-            Use energy to open loot boxes and collect cat skins. Duplicate skins
-            can reward you with dust.
-          </p>
-
-          <h3>Collect Skins &amp; Backgrounds</h3>
-          <p>
-            View your collected skins in My Skins and visit the Shop to unlock
-            new backgrounds.
-          </p>
-
-          <h3>Daily Rewards</h3>
-          <p>Check the Daily List regularly to claim your rewards.</p>
-        </div>
-
-        <button
-          type="button"
-          id="startPlayingBtn"
-          class="btn start-playing-btn"
-        >
-          Let's Play!
-        </button>
-      </div>
-    </dialog>
 
     <dialog id="skinRewardDialog" class="modal skin-reward-dialog">
       <div class="skin-reward-content">
