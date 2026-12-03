@@ -28,7 +28,7 @@ import { initContainerItems } from "./ui/container/containerItems.js";
 import { initGoldenCoinEvent } from "./events/goldenCoinEvent.js";
 import { initUfoEvent } from "./events/ufoEvent.js";
 import { initCustomCursor } from "./ui/customCursor.js";
-import { initSkillTreeModal } from "./ui/skillTree/skillTreeModal.js";
+import { initSkillTreePage } from "./ui/skillTree/skillTreePage.js";
 import { initViews } from "./ui/views.js";
 import { initBoxPage } from "./ui/lootbox/boxPage.js";
 
@@ -69,7 +69,7 @@ initContainerItems();
 initAdModal(render);
 initLootboxFlow(render);
 initBoxPage();
-initSkillTreeModal(render);
+initSkillTreePage(render);
 initEquipSkin(render);
 applyEquippedSkin(render);
 initOfflineModal(offlineGained);

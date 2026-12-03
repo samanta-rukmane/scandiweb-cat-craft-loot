@@ -9,6 +9,7 @@ import { renderBoxPage } from "./lootbox/boxPage.js";
 import { refreshShop } from "./shop.js";
 import { refreshAchievementsPage } from "./achievements/achievementsPage.js";
 import { refreshDailyPage } from "./daily/dailyPage.js";
+import { refreshSkillTreePage } from "./skillTree/skillTreePage.js";
 
 export function render() {
   document.getElementById("hudTreats").textContent = Math.floor(
@@ -56,4 +57,5 @@ export function render() {
   refreshShop();
   refreshAchievementsPage();
   refreshDailyPage();
+  refreshSkillTreePage();
 }

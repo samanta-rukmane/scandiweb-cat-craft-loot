@@ -83,7 +83,7 @@
           <span class="nav-icon" data-icon="skins"></span>My Skins
         </button>
 
-        <button type="button" id="openSkillTreeBtn" class="nav-item">
+        <button type="button" id="openSkillTreeBtn" class="nav-item" data-nav="skilltree">
           <span class="nav-icon" data-icon="skills"></span>Skill Tree
         </button>
 
@@ -650,6 +650,54 @@
 
       <img class="hidden-secret-cat" data-cat-id="secret_10" alt="Secret Cat" />
     </section>
+
+    <section class="game" data-view="skilltree" hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Skill Tree</h1>
+          <p>A little dust, a little pawgress. Grow your cat’s potential, one skill at a time.</p>
+        </div>
+        <div class="badge badge-sage" id="skillBadge" hidden>
+          <span>NEW SKILL IS READY</span>
+        </div>
+      </div>
+
+      <div class="skill-board">
+        <div class="skill-board-head">
+          <strong id="skillCount">0 skills · 0 tiers</strong>
+          <div class="skill-legend">
+            <span class="skill-legend-item" data-state="owned">Owned</span>
+            <span class="skill-legend-item" data-state="available">Available</span>
+            <span class="skill-legend-item" data-state="locked">Locked</span>
+          </div>
+        </div>
+
+        <div class="skill-board-body">
+          <div class="skill-map-wrap">
+            <div class="skill-map" id="skillTreeMap"></div>
+          </div>
+
+          <aside class="skill-side">
+            <div class="skill-panel" id="skillPanel">
+              <span class="skill-panel-status" id="skillPanelStatus"></span>
+              <div class="skill-panel-title">
+                <img id="skillPanelIcon" src="" alt="" />
+                <h2 id="skillPanelName"></h2>
+              </div>
+              <p class="skill-panel-desc" id="skillPanelDesc"></p>
+              <div class="skill-panel-cost" id="skillPanelCost"></div>
+              <button type="button" id="skillBuyBtn" class="btn-primary skill-buy">Buy</button>
+            </div>
+
+            <div class="skill-side-note">
+              <h3>A stronger little companion.</h3>
+              <p>Buy available skills to open the path below. Locked skills need their parent first.</p>
+              <span id="skillProgress">0 / 0 skills learned</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
     </div>
 
     <dialog id="craftConfirmDialog" class="modal craft-confirm-dialog">
@@ -733,21 +781,6 @@
           AWESOME!
         </button>
       </div>
-    </dialog>
-
-    <dialog id="skillTreeDialog" class="modal skill-tree-dialog">
-      <div class="skill-tree-header">
-        <h2>Skill Tree</h2>
-        <button
-          type="button"
-          id="closeSkillTreeBtn"
-          class="btn close-btn"
-          aria-label="Close"
-        >
-          &times;
-        </button>
-      </div>
-      <div id="skillTree"></div>
     </dialog>
 
     <script type="module" src="./src/main.js"></script>
