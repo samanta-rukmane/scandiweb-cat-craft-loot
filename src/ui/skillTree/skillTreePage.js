@@ -71,7 +71,11 @@ function isUnlocked(skill) {
 
 function getNodeState(id) {
   if (hasSkill(id)) return "owned";
-  return isUnlocked(SKILL_TREE[id]) ? "available" : "locked";
+
+  const skill = SKILL_TREE[id];
+  if (skill.wip) return "locked";
+
+  return isUnlocked(skill) ? "available" : "locked";
 }
 
 function pickDefaultSelection() {
@@ -210,15 +214,21 @@ function renderPanel() {
   const panel = byId("skillPanel");
   if (panel) panel.dataset.state = nodeState;
 
-  setText("skillPanelStatus", STATE_LABELS[nodeState]);
+  const comingSoon = Boolean(skill.wip) && nodeState !== "owned";
+
+  setText(
+    "skillPanelStatus",
+    comingSoon ? "Coming soon" : STATE_LABELS[nodeState],
+  );
   setText("skillPanelName", skill.name);
 
   const parent = skill.parent ? SKILL_TREE[skill.parent] : null;
+  const needsParent =
+    nodeState === "locked" && parent && !hasSkill(skill.parent);
+
   setText(
     "skillPanelDesc",
-    nodeState === "locked" && parent
-      ? `${skill.desc}. Needs ${parent.name} first.`
-      : skill.desc,
+    needsParent ? `${skill.desc}. Needs ${parent.name} first.` : skill.desc,
   );
 
   const icon = byId("skillPanelIcon");
@@ -242,7 +252,10 @@ function renderPanel() {
 
   button.hidden = nodeState === "owned";
 
-  if (nodeState === "locked") {
+  if (comingSoon) {
+    button.disabled = true;
+    button.textContent = "Coming soon";
+  } else if (nodeState === "locked") {
     button.disabled = true;
     button.textContent = "Locked";
   } else if (canBuySkill(selectedId)) {
