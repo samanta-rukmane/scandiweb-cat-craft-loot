@@ -27,8 +27,9 @@ export function getSkillMultiplier(type) {
 
 export function canBuySkill(id) {
   const skill = SKILL_TREE[id];
-  if (!skill || hasSkill(id)) return false;
+  if (!skill || skill.wip || hasSkill(id)) return false;
   if (skill.parent && !hasSkill(skill.parent)) return false;
+
   return Object.entries(skill.cost).every(
     ([key, price]) => state[key] >= price,
   );

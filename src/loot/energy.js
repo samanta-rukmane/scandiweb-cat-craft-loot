@@ -18,7 +18,7 @@ export function getMaxEnergy() {
 
 export function updateEnergy() {
   const now = Date.now();
-  const stepMs = ENERGY.regenSeconds * 10;
+  const stepMs = ENERGY.regenSeconds * 1000;
   const currentMax = getMaxEnergy();
 
   if (!state.energyUpdatedAt) {

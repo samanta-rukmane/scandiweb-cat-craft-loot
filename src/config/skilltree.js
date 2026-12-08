@@ -19,7 +19,7 @@
     bedCpsBonus       + fraction to bed generators     (0.3  = +30%)
     critChance        + crit chance                    (0.2  = +20%)
     critDamage        + crit damage                    (0.5  = +50%)
-    rageCooldown      + change of rage cooldown        (-0.5 = -50%)
+    rageCooldown      multiplier of rage cooldown      (0.5 = -50%)
     rageEffect        multiplier of rage effect        (2    = doubled)
     bubbleEffect      multiplier of bubble effects     (2    = doubled)
     skinEffect        multiplier of cat skin bonuses   (2    = doubled)
@@ -80,7 +80,7 @@ export const SKILL_TREE = {
     parent: "fish",
     pos: { col: 2, row: 3 },
     cost: { dust: 50 },
-    effects: [{ type: "bowlCpsBonus", value: 2 }],
+    effects: [{ type: "bowlCpsBonus", value: 1 }],
   },
   //+
   criticalDamage: {

@@ -38,7 +38,6 @@ export function updateRage() {
   if (state.ragePhase === "active" && state.rage === 0) {
     state.ragePhase = "cooldown";
     const cooldownMultiplier = getSkillMultiplier("rageCooldown");
-    console.log(cooldownMultiplier);
     state.rageCooldownUntil =
       now + RAGE.cooldownSeconds * 1000 * cooldownMultiplier;
   }
