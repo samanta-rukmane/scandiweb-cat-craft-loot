@@ -53,7 +53,6 @@ export function render() {
   renderRageBar();
   renderGenerators();
   refreshSkinsPage();
-  refreshSkinsPage();
   refreshShop();
   refreshAchievementsPage();
   refreshDailyPage();
