@@ -12,10 +12,6 @@
   display: none;
 }
 
-.game > .generator-collections {
-  display: none;
-}
-
 /* heading */
 .page-heading {
   display: flex;

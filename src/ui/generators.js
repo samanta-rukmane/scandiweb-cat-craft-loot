@@ -6,12 +6,7 @@ import {
   getGeneratorCps,
 } from "../core/economy.js";
 import { assetUrl } from "../config/paths.js";
-
 import { initContainerItems } from "./container/containerItems.js";
-
-import { renderBallGenerator } from "./generatorMod/ballGenerator.js";
-import { renderBowlGenerator } from "./generatorMod/bowlGenerator.js";
-import { renderBedGenerator } from "./generatorMod/bedGenerator.js";
 
 const list = document.getElementById("generatorList");
 
@@ -90,14 +85,6 @@ export function initGenerators(onChange) {
       }
 
       initContainerItems();
-
-      if (id === "toy") {
-        renderBallGenerator();
-      } else if (id === "bowl") {
-        renderBowlGenerator();
-      } else if (id === "bed") {
-        renderBedGenerator();
-      }
 
       if (typeof onChange === "function") {
         onChange();
