@@ -1,14 +1,12 @@
 import { state } from "../core/state.js";
 import { BACKGROUNDS } from "../config/backgrounds.js";
-// - ADD -
 import { SKINS } from "../config/skins.js";
-
+import { SKILL_TREE } from "../config/skilltree.js";
 import { SECRET_HINTS } from "../config/hints.js";
-// - - - -
-
+import { ACHIEVEMENTS } from "../config/achievements.js";
+import { PUZZLE } from "../config/puzzle.js";
 
 const NUMBER_FIELDS = ["treats", "dust", "energy", "clickLevel"];
-// - ADD -
 const DEFAULT_STATS = { totalClicks: 0, boxesOpened: 0, totalTreats: 0 };
 const SAVE_VERSION = 1;
 const migrations = {};
@@ -21,8 +19,6 @@ function migrate(data) {
   }
   return data;
 }
-// - - - -
-
 
 export function save() {
   if (
@@ -55,11 +51,7 @@ export function load() {
         typeof savedData === "object" &&
         !Array.isArray(savedData)
       ) {
-        // - DELETE -
-        // Object.assign(state, savedData);
-        // - ADD -
            Object.assign(state, migrate(savedData));
-        // - - - -
       }
     }
   } catch (error) {
@@ -110,21 +102,82 @@ export function load() {
     state.equippedBackground = "cozy_room";
   }
 
-  
-  // - ADD -
+
   state.stats = {
     ...DEFAULT_STATS,
-    ...(state.stats && typeof state.stats === "object" ? state.stats : {}),
+    ...(state.stats && typeof state.stats === "object" && !Array.isArray(state.stats)
+      ? state.stats
+      : {}),
   };
 
-  state.ownedSkins = (Array.isArray(state.ownedSkins) ? state.ownedSkins : [])
-    .filter((id) => typeof id === "string" && Object.hasOwn(SKINS, id));
-  if (!state.ownedSkins.includes("default")) state.ownedSkins.unshift("default");
-  if (!state.ownedSkins.includes(state.equippedSkin)) state.equippedSkin = "default";
+  for (const [key, defaultValue] of Object.entries(DEFAULT_STATS)) {
+    const value = Number(state.stats[key]);
 
-  if (!Array.isArray(state.achievements)) state.achievements = [];
-  if (!Array.isArray(state.foundSecretCats)) state.foundSecretCats = [];
+    state.stats[key] =
+      Number.isFinite(value) && value >= 0 ? value : defaultValue;
+  }
+
+
+  state.ownedSkins = [
+    ...new Set(
+      (Array.isArray(state.ownedSkins) ? state.ownedSkins : []).filter(
+        (id) => typeof id === "string" && Object.hasOwn(SKINS, id),
+      ),
+    ),
+  ];
+  if (!state.ownedSkins.includes("default")) state.ownedSkins.unshift("default");
+  if (
+  typeof state.equippedSkin !== "string" ||
+  !Object.hasOwn(SKINS, state.equippedSkin) ||
+  !state.ownedSkins.includes(state.equippedSkin)
+) {
+  state.equippedSkin = "default";
+}
+
+  if (
+    typeof state.pendingReward !== "string" ||
+    !Object.hasOwn(SKINS, state.pendingReward) ||
+    state.pendingReward === "default"
+  ) {
+    state.pendingReward = null;
+  }
+
+  if (!["idle", "active", "cooldown"].includes(state.ragePhase)) {
+    state.ragePhase = "idle";
+  }
+
+  const validAchievementIds = new Set(ACHIEVEMENTS.map((item) => item.id));
+
+state.achievements = [
+  ...new Set(
+    (Array.isArray(state.achievements) ? state.achievements : []).filter(
+      (id) => typeof id === "string" && validAchievementIds.has(id),
+    ),
+  ),
+];
+  const validSecretCatIds = new Set(PUZZLE.map((item) => item.id));
+
+state.foundSecretCats = [
+  ...new Set(
+    (Array.isArray(state.foundSecretCats) ? state.foundSecretCats : []).filter(
+      (id) => typeof id === "string" && validSecretCatIds.has(id),
+    ),
+  ),
+];
   if (typeof state.lastDailyClaim !== "string") state.lastDailyClaim = "";
+
+
+  if (!Array.isArray(state.skillTree)) {
+  state.skillTree = [];
+}
+
+state.skillTree = [
+  ...new Set(
+    state.skillTree.filter(
+      (id) => typeof id === "string" && Object.hasOwn(SKILL_TREE, id),
+    ),
+  ),
+];
 
 
     if (
@@ -142,5 +195,4 @@ export function load() {
     state.hintLevels[id] =
       Number.isInteger(level) && level > 0 ? Math.min(level, max) : 0;
   }
- // - - - -
 }

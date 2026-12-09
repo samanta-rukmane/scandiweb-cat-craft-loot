@@ -22,8 +22,6 @@ export const state = {
   achievements: [],
   skillTree: [],
   foundSecretCats: [],
-  // - ADD -
   hintLevels: {},
-  // - - - -
   secretPuzzleCompleted: false,
 };
