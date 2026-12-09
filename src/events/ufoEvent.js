@@ -4,26 +4,20 @@ import { BACKGROUNDS } from "../config/backgrounds.js";
 import { SKINS } from "../config/skins.js";
 import { assetUrl } from "../config/paths.js";
 import { showSkinReward } from "../ui/skins/skinReward.js";
-
 import { ALIEN_BACKGROUND_ID } from "../config/hints.js";
-const ALIEN_SKIN_ID = "alienCat";
 
+const ALIEN_SKIN_ID = "alienCat";
 const UFO_DEATH_IMAGE = assetUrl("/skins/ufoEvent/UFO_death_night.gif");
 const UFO_IMAGE = assetUrl("/skins/ufoEvent/UFO_night.gif");
 const UFO_BEAM_IMAGE = assetUrl("/skins/ufoEvent/UFO_beam.gif");
-const ALIEN_CAT_IMAGE = assetUrl("/skins/cats/secret/alienCat.gif");
-
 const UFO_SIZE = 160;
-
 const FIRST_UFO_DURATION = 5_000;
 const SECOND_UFO_DURATION = 10_000;
 const BEAM_DELAY = 5_000;
-const BEAM_DURATION = 10_000;
 
 let eventRunning = false;
 let eventInitialized = false;
 let eventTimers = [];
-
 let ufoElement = null;
 let beamElement = null;
 
