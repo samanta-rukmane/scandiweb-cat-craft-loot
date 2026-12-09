@@ -1,4 +1,3 @@
-/* NOTE: .cat-container was missing in the pasted style.css, restored from the earlier version */
 .cat-container {
   display: grid;
   place-items: center;
@@ -37,124 +36,6 @@
   transform: scale(5.5);
 }
 
-.upgrade {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  width: 340px;
-  max-width: 100%;
-  height: 90px;
-  box-sizing: border-box;
-  padding: 9px 12px;
-  border: 3px solid #000;
-  border-radius: 10px;
-  background-color: #222;
-  transition:
-    background-color 0.15s,
-    transform 0.15s;
-}
-
-.upgrade:hover {
-  transform: scale(1.02);
-}
-
-.upgrade:active {
-  transform: scale(0.98);
-}
-
-.upgrade:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-.left-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.clicker-img {
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
-}
-
-.mid-section {
-  flex: 1;
-  min-width: 0;
-  margin-left: 10px;
-}
-
-.mid-section h4 {
-  margin: 0;
-  font-size: 16px;
-}
-
-.cost-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 5px;
-}
-
-.cost-info p {
-  margin: 0;
-  font-size: 13px;
-}
-
-.food-img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-}
-
-.right-section {
-  margin-left: 10px;
-  font-size: 14px;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-/* tooltip shared by .upgrade and .generator-row */
-.upgrade > .next-level-info,
-.generator-row > .next-level-info {
-  position: absolute;
-  top: 50%;
-  right: -115px;
-  display: none;
-  width: 105px;
-  min-height: 0;
-  height: auto;
-  padding: 10px 5px;
-  transform: translateY(-50%);
-  border: 2px solid #000;
-  border-radius: 8px;
-  background-color: #222;
-  color: #f8f7f5;
-  font-size: 13px;
-  font-weight: normal;
-  text-align: center;
-  line-height: 1.5;
-  z-index: 5;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.upgrade > .next-level-info p {
-  margin: 0;
-  line-height: 1.5;
-}
-
-.upgrade:hover > .next-level-info,
-.upgrade:focus-within > .next-level-info {
-  opacity: 1;
-  visibility: visible;
-  display: block;
-}
-
 /* "+N" popup on click */
 .floating-treat {
   position: absolute;
@@ -170,6 +51,7 @@
   white-space: nowrap;
   animation: floatingTreat 1.2s ease-out forwards;
 }
+
 .floating-treat.crit {
   color: #ffb347;
   font-size: 30px;
@@ -200,6 +82,7 @@
     height: 250px;
   }
 }
+
 @media (max-width: 1000px) {
   .cat-container {
     width: min(480px, 100%);
@@ -212,41 +95,9 @@
     width: 100%;
     height: 230px;
   }
-  .upgrade > .next-level-info {
-    display: none;
-  }
-
-  .upgrade {
-    width: 100%;
-    min-width: 0;
-    min-height: 75px;
-    padding: 10px;
-    height: auto;
-  }
 }
 
 @media (max-width: 380px) {
-  .upgrade {
-    padding: 8px;
-  }
-
-  .clicker-img {
-    width: 40px;
-    height: 40px;
-  }
-
-  .mid-section {
-    margin-left: 8px;
-  }
-
-  .mid-section h4 {
-    font-size: 14px;
-  }
-
-  .right-section {
-    margin-left: 5px;
-    font-size: 12px;
-  }
   .cat-container {
     height: 200px;
   }
