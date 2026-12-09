@@ -5,12 +5,11 @@ import { assetUrl } from "../config/paths.js";
 import { showClickEffect } from "../ui/click/clickEffect.js";
 import { getSkinBonuses } from "../core/skinBonuses.js";
 import { getSkillMultiplier } from "../core/skillTree.js";
+import { SKINS } from "../config/skins.js";
 
 const BUBBLE_DURATION = 25_000;
-
 const MIN_SPAWN_DELAY = 60_000;
 const MAX_SPAWN_DELAY = 180_000;
-
 const DAY = 24 * 60 * 60 * 1000;
 
 const EVENTS = [
@@ -280,6 +279,7 @@ function spawnBubble(event) {
     }
   }, BUBBLE_DURATION);
 }
+
 function collectReward(event) {
   const now = Date.now();
   let message = "";
@@ -371,44 +371,27 @@ function collectReward(event) {
         break;
       }
 
-      case "takeSkin": {
-        const ownedSkins = state.ownedSkins;
+            case "takeSkin": {
+              const removableSkins = state.ownedSkins.filter(
+                (id) =>
+                  id !== "default" &&
+                  id !== state.equippedSkin &&
+                  SKINS[id]?.rarity !== "secret",
+              );
 
-        if (!Array.isArray(ownedSkins) || ownedSkins.length <= 1) {
-          message = "No skin lost!";
-          break;
-        }
+              if (removableSkins.length === 0) {
+                message = "No skin lost!";
+                break;
+              }
 
-        const equippedSkin = state.equippedSkin ?? state.currentSkin;
+              const skinToRemove =
+                removableSkins[Math.floor(Math.random() * removableSkins.length)];
 
-        let removableSkins = ownedSkins.filter((skin) => skin !== equippedSkin);
+              state.ownedSkins.splice(state.ownedSkins.indexOf(skinToRemove), 1);
 
-        if (removableSkins.length === 0) {
-          removableSkins = [...ownedSkins];
-        }
-
-        const index = Math.floor(Math.random() * removableSkins.length);
-
-        const skinToRemove = removableSkins[index];
-        const ownedIndex = ownedSkins.indexOf(skinToRemove);
-
-        if (ownedIndex !== -1) {
-          ownedSkins.splice(ownedIndex, 1);
-        }
-
-        if (skinToRemove === equippedSkin && ownedSkins.length > 0) {
-          if ("equippedSkin" in state) {
-            state.equippedSkin = ownedSkins[0];
-          }
-
-          if ("currentSkin" in state) {
-            state.currentSkin = ownedSkins[0];
-          }
-        }
-
-        message = "-1 skin";
-        break;
-      }
+              message = "-1 skin";
+              break;
+            }
 
       default:
         console.error(`Unknown negative event type: ${event.type}`);
