@@ -43,6 +43,10 @@ function getContainer() {
   return container;
 }
 
+function removeItem(container, className) {
+  container.querySelector(`.${className}`)?.remove();
+}
+
 function createImage(container, config) {
   if (container.querySelector(`.${config.className}`)) {
     return null;
@@ -69,6 +73,7 @@ function preloadFrames(frames) {
 
 function initBed(container) {
   if ((Number(state.generators?.bed) || 0) < 1) {
+    removeItem(container, ITEMS.bed.className);
     return;
   }
 
@@ -146,7 +151,8 @@ function animateFrames(image, frames, frameDuration, onUpdate) {
 }
 
 function initBowl(container) {
-  if ((Number(state.generators?.bowl) || 0) < 1) {
+    if ((Number(state.generators?.bowl) || 0) < 1) {
+    removeItem(container, ITEMS.bowl.className);
     return;
   }
 
@@ -165,7 +171,8 @@ function initBowl(container) {
 }
 
 function initToy(container) {
-  if ((Number(state.generators?.toy) || 0) < 1) {
+    if ((Number(state.generators?.toy) || 0) < 1) {
+    removeItem(container, ITEMS.toy.className);
     return;
   }
 

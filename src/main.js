@@ -79,6 +79,7 @@ renderBallGenerator();
 renderBowlGenerator();
 renderBedGenerator();
 initBubbleEvents(() => {
+  initContainerItems();
   render();
   renderBallGenerator();
   renderBowlGenerator();
