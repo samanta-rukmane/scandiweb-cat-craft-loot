@@ -25,7 +25,10 @@ function nonNegativeNumber(value) {
   return Number.isFinite(number) && number >= 0 ? number : 0;
 }
 
+let saveLocked = false;
+
 export function save() {
+  if (saveLocked) return;
   if (
     NUMBER_FIELDS.some(
       (field) => !Number.isFinite(state[field]) || state[field] < 0,
@@ -41,6 +44,54 @@ export function save() {
     localStorage.setItem("save", JSON.stringify(state));
   } catch (error) {
     console.error("Could not save game:", error);
+  }
+}
+
+export function parseSave(text) {
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: "not-json" };
+  }
+
+  if (
+    !data ||
+    typeof data !== "object" ||
+    Array.isArray(data) ||
+    !Array.isArray(data.ownedSkins) ||
+    !Number.isFinite(Number(data.treats))
+  ) {
+    return { ok: false, reason: "not-save" };
+  }
+
+  if ((data.version ?? 1) > SAVE_VERSION) {
+    return { ok: false, reason: "too-new" };
+  }
+
+  return { ok: true, data };
+}
+
+export function importSave(data) {
+  try {
+    localStorage.setItem("save", JSON.stringify(data));
+  } catch (error) {
+    console.error("Could not import save:", error);
+    return false;
+  }
+
+  saveLocked = true;
+  return true;
+}
+
+export function resetSave() {
+  saveLocked = true;
+
+  try {
+    localStorage.removeItem("save");
+  } catch (error) {
+    console.error("Could not reset save:", error);
   }
 }
 

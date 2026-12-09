@@ -1,0 +1,59 @@
+/* Save tools (Instructions page) */
+[data-view="instructions"] .save-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+[data-view="instructions"] .save-tools-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+[data-view="instructions"] .save-danger {
+  border-color: var(--petal-border);
+  color: var(--raspberry-dark);
+}
+
+[data-view="instructions"] .save-danger:hover {
+  background: var(--petal-soft);
+}
+
+/* Confirm dialog (import / reset) */
+.save-confirm-dialog {
+  width: min(380px, calc(100% - 30px));
+  padding: 24px;
+}
+
+.save-confirm-dialog h2 {
+  margin: 0 0 12px;
+  color: var(--cocoa);
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.save-confirm-dialog p {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.save-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.save-confirm-actions .btn-primary,
+.save-confirm-actions .btn-secondary {
+  width: auto;
+  height: 40px;
+  padding: 0 16px;
+}
+
+@media (max-width: 750px) {
+  [data-view="instructions"] .save-tools-actions {
+    grid-template-columns: 1fr;
+  }
+}

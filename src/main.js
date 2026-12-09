@@ -13,6 +13,7 @@ import { initDailyPage } from "./ui/daily/dailyPage.js";
 import { notifyAchievements } from "./core/achievements.js";
 import { initAchievementsPage } from "./ui/achievements/achievementsPage.js";
 import { initInstructions } from "./ui/instructions.js";
+import { initSaveTools } from "./ui/saveTools.js";
 import { initLootboxFlow } from "./loot/lootboxFlow.js";
 import { initEquipSkin, applyEquippedSkin } from "./ui/skins/equipSkin.js";
 import { initClick } from "./ui/click/clickCat.js";
@@ -48,6 +49,7 @@ updateEnergy();
 // #############################INTERFACE INTIALIZATION######################
 initCustomCursor();
 initInstructions();
+initSaveTools();
 initClick(render);
 initGenerators(render);
 initShop(render);

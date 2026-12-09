@@ -626,6 +626,27 @@
         </div>
       </div>
 
+            <div class="cards-heading">
+        <h2>Your save</h2>
+        <span>Progress lives in this browser only.</span>
+      </div>
+
+      <div class="ui-card save-tools">
+        <p class="ui-note">
+          Download a copy to keep your progress safe or to move it to another
+          device. Importing replaces what you have now.
+        </p>
+
+        <div class="save-tools-actions">
+          <button type="button" id="exportSaveBtn" class="btn-secondary">Export save</button>
+          <button type="button" id="importSaveBtn" class="btn-secondary">Import save</button>
+          <button type="button" id="resetSaveBtn" class="btn-secondary save-danger">Reset progress</button>
+        </div>
+
+        <input type="file" id="importSaveInput" accept="application/json,.json" hidden />
+        <p class="ui-note" id="saveMessage" role="status"></p>
+      </div>
+
       <img class="hidden-secret-cat" data-cat-id="secret_10" alt="Secret Cat" />
     </section>
 
@@ -716,6 +737,15 @@
       </p>
 
       <button type="button" id="offlineCloseBtn" class="btn-primary">Nice!</button>
+    </dialog>
+
+    <dialog id="saveConfirmDialog" class="modal save-confirm-dialog" aria-labelledby="saveConfirmTitle">
+      <h2 id="saveConfirmTitle"></h2>
+      <p id="saveConfirmText"></p>
+      <div class="save-confirm-actions">
+        <button type="button" id="saveConfirmNo" class="btn-secondary">Cancel</button>
+        <button type="button" id="saveConfirmYes" class="btn-primary"></button>
+      </div>
     </dialog>
 
     <div id="toastContainer" class="toast-container" popover="manual"></div>
