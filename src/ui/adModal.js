@@ -7,7 +7,18 @@ export function initAdModal(onChange) {
   const dialog = document.getElementById("adDialog");
   const video = document.getElementById("adVideo");
 
+  if (!btn || !dialog || !video) {
+    console.error("Ad modal elements not found!");
+    return;
+  }
+
   let isWatching = false;
+
+  function closeAd() {
+    isWatching = false;
+    video.pause();
+    if (dialog.open) dialog.close();
+  }
 
   btn.addEventListener("click", () => {
     if (Date.now() < state.adReadyAt) {
@@ -16,19 +27,30 @@ export function initAdModal(onChange) {
     isWatching = true;
     dialog.showModal();
     video.currentTime = 0;
-    video.play();
+    video.play().catch((error) => {
+      console.warn("Could not play ad video:", error);
+      closeAd();
+    });
   });
 
   video.addEventListener("ended", () => {
     if (!isWatching) {
       return;
     }
-    isWatching = false;
+    closeAd();
     addEnergy(AD_REWARD_ENERGY);
     state.adReadyAt = Date.now() + AD_COOLDOWN_SECONDS * 1000;
-    dialog.close();
     onChange();
   });
+
+  video.addEventListener("error", () => {
+    if (!isWatching) {
+      return;
+    }
+    console.error("Ad video failed to load:", video.src);
+    closeAd();
+  });
+
   dialog.addEventListener("cancel", (e) => {
     if (isWatching) e.preventDefault();
   });
