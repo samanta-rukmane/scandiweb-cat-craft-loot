@@ -5,7 +5,7 @@ import { SKINS } from "../config/skins.js";
 import { assetUrl } from "../config/paths.js";
 import { showSkinReward } from "../ui/skins/skinReward.js";
 
-const FOREST_BACKGROUND_ID = "forest_fireflies_night";
+import { ALIEN_BACKGROUND_ID } from "../config/hints.js";
 const ALIEN_SKIN_ID = "alienCat";
 
 const UFO_DEATH_IMAGE = assetUrl("/skins/ufoEvent/UFO_death_night.gif");
@@ -23,7 +23,6 @@ const BEAM_DURATION = 10_000;
 let eventRunning = false;
 let eventInitialized = false;
 let eventTimers = [];
-let completionCallback = null;
 
 let ufoElement = null;
 let beamElement = null;
@@ -32,7 +31,7 @@ function isForestBackgroundEquipped() {
   const background = BACKGROUNDS[state.equippedBackground];
 
   return (
-    state.equippedBackground === FOREST_BACKGROUND_ID ||
+    state.equippedBackground === ALIEN_BACKGROUND_ID ||
     background?.image?.replace(/^\//, "").endsWith("forest_fireflies_night.png")
   );
 }
@@ -201,13 +200,12 @@ export function triggerUfoEvent() {
   }, FIRST_UFO_DURATION + SECOND_UFO_DURATION);
 }
 
-export function initUfoEvent(onComplete) {
+export function initUfoEvent() {
   if (eventInitialized) {
     return;
   }
 
   eventInitialized = true;
-  completionCallback = onComplete;
 
   if (isForestBackgroundEquipped()) {
     triggerUfoEvent();

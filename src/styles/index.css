@@ -1,7 +1,6 @@
 /* 1. base */
 @import "./base/variables.css";
 @import "./base/reset.css";
-@import "./base/layout.css";
 @import "./base/shell.css";
 
 /* 2. main components */

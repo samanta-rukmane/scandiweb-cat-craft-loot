@@ -26,7 +26,7 @@ export function getCritMultiplier() {
 }
 
 export function clickCat(multiplier = 1) {
-  const isCrit = Math.random(1) < getCritChance();
+  const isCrit = Math.random() < getCritChance();
   const amount =
     getClickPower() * multiplier * (isCrit ? getCritMultiplier() : 1);
 
