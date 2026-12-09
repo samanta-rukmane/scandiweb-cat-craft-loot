@@ -700,22 +700,29 @@
     </section>
     </div>
 
-    <dialog id="craftConfirmDialog" class="modal craft-confirm-dialog">
-      <h2 id="craftConfirmTitle">Craft this skin?</h2>
+        <dialog id="craftConfirmDialog" class="modal craft-confirm-dialog" aria-labelledby="craftConfirmTitle">
+          <div class="modal-head">
+            <h2 id="craftConfirmTitle">Craft this skin?</h2>
+            <button type="button" id="craftConfirmClose" class="modal-close" aria-label="Close">&times;</button>
+          </div>
 
-      <div id="craftConfirmPreview" class="owned-skin-preview skin-locked"></div>
-      <p id="craftConfirmRarity"></p>
+          <div class="confirm-body">
+            <div id="craftConfirmPreview" class="confirm-preview"></div>
+            <div class="confirm-info">
+              <span id="craftConfirmBadge" class="confirm-badge">Rare skin</span>
+              <p id="craftConfirmText" class="confirm-text"></p>
+              <span id="craftConfirmBalance" class="confirm-balance"></span>
+            </div>
+          </div>
 
-      <p class="craft-confirm-cost">
-        Cost: <strong id="craftConfirmCost">0</strong>
-        <img src="/skins/dust.png" alt="" class="dust-icon" />
-      </p>
-
-      <div class="craft-confirm-actions">
-        <button type="button" id="craftConfirmYes" class="btn">Craft</button>
-        <button type="button" id="craftConfirmNo" class="btn">Cancel</button>
-      </div>
-    </dialog>
+          <div class="confirm-actions">
+            <button type="button" id="craftConfirmNo" class="btn-secondary">Not now</button>
+            <button type="button" id="craftConfirmYes" class="btn-primary">
+              <img src="./icons/dust.svg" alt="" class="btn-icon" />
+              <span id="craftConfirmYesText">Craft</span>
+            </button>
+          </div>
+        </dialog>
 
     <dialog id="adDialog" class="modal">
       <video id="adVideo" src="./ad.webm" muted playsinline></video>
@@ -730,7 +737,7 @@
         <span id="offline-amount">0</span> treats.
       </p>
 
-      <button type="button" id="offlineCloseBtn" class="btn">Nice!</button>
+      <button type="button" id="offlineCloseBtn" class="btn-primary">Nice!</button>
     </dialog>
 
     <div id="toastContainer" class="toast-container" popover="manual"></div>

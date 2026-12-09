@@ -334,7 +334,7 @@ function buildSecretSlot(skinId, skin, card) {
     );
 
     hintBtn.addEventListener("click", async () => {
-      if (!(await confirmCraft(skin, hintCost, "Buy a hint?", "Buy"))) return;
+      if (!(await confirmCraft(skin, hintCost, "hint"))) return;
       if (!buyHint(skinId)) return;
       afterChange();
     });
@@ -349,12 +349,7 @@ function buildSecretSlot(skinId, skin, card) {
     );
 
     findBtn.addEventListener("click", async () => {
-      const ok = await confirmCraft(
-        skin,
-        CAT_FIND_COST,
-        "Find a hidden cat?",
-        "Find",
-      );
+      const ok = await confirmCraft(skin, CAT_FIND_COST, "find");
       if (!ok) return;
 
       const result = buyFoundCat();
@@ -394,28 +389,63 @@ function buildSecretSlot(skinId, skin, card) {
   return slot;
 }
 
-function confirmCraft(
-  skin,
-  cost,
-  title = "Craft this skin?",
-  yesLabel = "Craft",
-) {
+// kind: "craft" (a skin from the collection), "hint" or "find" (secret cats).
+// For the secret flows the skin stays a silhouette so nothing is spoiled.
+function confirmCraft(skin, cost, kind = "craft") {
   const dialog = document.getElementById("craftConfirmDialog");
   const yes = document.getElementById("craftConfirmYes");
   const no = document.getElementById("craftConfirmNo");
+  const closeButton = document.getElementById("craftConfirmClose");
   const preview = document.getElementById("craftConfirmPreview");
+  const badge = document.getElementById("craftConfirmBadge");
 
-  if (!dialog || !yes || !no || !preview) return Promise.resolve(true);
+  if (!dialog || !yes || !no || !closeButton || !preview) {
+    return Promise.resolve(true);
+  }
 
-  const titleElement = document.getElementById("craftConfirmTitle");
-  if (titleElement) titleElement.textContent = title;
-  yes.textContent = yesLabel;
+  const name = formatName(skin.name);
+  const balance = Math.floor(state.dust);
 
+  const texts = {
+    craft: {
+      title: `Craft ${name}?`,
+      text: `Add ${name} to your collection for ${cost} dust.`,
+      yes: "Craft",
+      badge: `${skin.rarity} skin`,
+      rarity: skin.rarity,
+    },
+    hint: {
+      title: "Buy a hint?",
+      text: `Reveal a clue about this secret cat for ${cost} dust.`,
+      yes: "Buy",
+      badge: "Secret skin",
+      rarity: "secret",
+    },
+    find: {
+      title: "Find a hidden cat?",
+      text: `We will find one of the hidden cats for you for ${cost} dust.`,
+      yes: "Find",
+      badge: "Secret skin",
+      rarity: "secret",
+    },
+  };
+
+  const content = texts[kind] ?? texts.craft;
+
+  setText("craftConfirmTitle", content.title);
+  setText("craftConfirmText", content.text);
+  setText("craftConfirmBadge", content.badge);
+  setText(
+    "craftConfirmBalance",
+    `${balance} dust → ${Math.max(0, balance - cost)} dust`,
+  );
+  setText("craftConfirmYesText", `${content.yes} · ${cost} dust`);
+
+  if (badge) badge.dataset.rarity = content.rarity;
+
+  preview.classList.toggle("is-mystery", kind !== "craft");
   preview.style.backgroundImage = `url("${assetUrl(skin.img)}")`;
   preview.style.backgroundSize = skinBackgroundSize(skin);
-  document.getElementById("craftConfirmRarity").textContent =
-    skin.rarity.charAt(0).toUpperCase() + skin.rarity.slice(1);
-  document.getElementById("craftConfirmCost").textContent = cost;
 
   return new Promise((resolve) => {
     const onYes = () => dialog.close("yes");
@@ -426,6 +456,7 @@ function confirmCraft(
       () => {
         yes.removeEventListener("click", onYes);
         no.removeEventListener("click", onNo);
+        closeButton.removeEventListener("click", onNo);
         resolve(dialog.returnValue === "yes");
       },
       { once: true },
@@ -433,6 +464,7 @@ function confirmCraft(
 
     yes.addEventListener("click", onYes);
     no.addEventListener("click", onNo);
+    closeButton.addEventListener("click", onNo);
 
     dialog.returnValue = "";
     dialog.showModal();

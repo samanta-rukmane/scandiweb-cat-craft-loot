@@ -12,7 +12,6 @@
 /* 3. game parts */
 @import "./features/clicker.css";
 @import "./features/generators.css";
-@import "./features/skins.css";
 @import "./features/skins-page.css";
 @import "./features/box-page.css";
 @import "./features/lootbox.css";
