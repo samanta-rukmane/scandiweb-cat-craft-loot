@@ -423,6 +423,11 @@
   height: 58px;
 }
 
+.cat-container img.is-dragging {
+  z-index: 6;
+  filter: drop-shadow(0 4px 0 rgb(75 56 54 / 30%));
+}
+
 
 /* rage meter states */
 .meter-fill-rage {

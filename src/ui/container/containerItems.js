@@ -1,6 +1,8 @@
 import { state } from "../../core/state.js";
 import { assetUrl } from "../../config/paths.js";
 
+const TOY_FALL_SPEED = 400;
+
 const ITEMS = {
   bed: {
     className: "container-bed",
@@ -71,6 +73,74 @@ function preloadFrames(frames) {
   });
 }
 
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
+// Lets the player drag an item around inside the scene.
+// hooks: onStart(), onMove(x, y), onEnd()
+function makeDraggable(item, container, hooks = {}) {
+  let offsetX = 0;
+  let offsetY = 0;
+
+  item.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    event.preventDefault();
+
+    const rect = item.getBoundingClientRect();
+    const box = container.getBoundingClientRect();
+
+    offsetX = event.clientX - rect.left;
+    offsetY = event.clientY - rect.top;
+
+    // from here on the item is positioned with left/top only
+    item.style.left = `${rect.left - box.left}px`;
+    item.style.top = `${rect.top - box.top}px`;
+    item.style.right = "auto";
+    item.style.bottom = "auto";
+
+    item.setPointerCapture(event.pointerId);
+    item.classList.add("is-dragging");
+
+    hooks.onStart?.();
+  });
+
+  item.addEventListener("pointermove", (event) => {
+    if (!item.hasPointerCapture(event.pointerId)) return;
+
+    const box = container.getBoundingClientRect();
+
+    const x = clamp(
+      event.clientX - box.left - offsetX,
+      0,
+      Math.max(0, container.clientWidth - item.offsetWidth),
+    );
+    const y = clamp(
+      event.clientY - box.top - offsetY,
+      0,
+      Math.max(0, container.clientHeight - item.offsetHeight),
+    );
+
+    item.style.left = `${x}px`;
+    item.style.top = `${y}px`;
+
+    hooks.onMove?.(x, y);
+  });
+
+  function stopDragging(event) {
+    if (!item.hasPointerCapture(event.pointerId)) return;
+
+    item.releasePointerCapture(event.pointerId);
+    item.classList.remove("is-dragging");
+
+    hooks.onEnd?.();
+  }
+
+  item.addEventListener("pointerup", stopDragging);
+  item.addEventListener("pointercancel", stopDragging);
+}
+
 function initBed(container) {
   if ((Number(state.generators?.bed) || 0) < 1) {
     removeItem(container, ITEMS.bed.className);
@@ -90,6 +160,8 @@ function initBed(container) {
     console.error("Container bed image failed to load:", bed.src);
     bed.remove();
   });
+
+  makeDraggable(bed, container);
 }
 
 function animateFrames(image, frames, frameDuration, onUpdate) {
@@ -151,7 +223,7 @@ function animateFrames(image, frames, frameDuration, onUpdate) {
 }
 
 function initBowl(container) {
-    if ((Number(state.generators?.bowl) || 0) < 1) {
+  if ((Number(state.generators?.bowl) || 0) < 1) {
     removeItem(container, ITEMS.bowl.className);
     return;
   }
@@ -168,10 +240,12 @@ function initBowl(container) {
   preloadFrames(config.frames);
 
   animateFrames(bowl, config.frames, config.frameDuration);
+
+  makeDraggable(bowl, container);
 }
 
 function initToy(container) {
-    if ((Number(state.generators?.toy) || 0) < 1) {
+  if ((Number(state.generators?.toy) || 0) < 1) {
     removeItem(container, ITEMS.toy.className);
     return;
   }
@@ -186,12 +260,32 @@ function initToy(container) {
   toy.src = config.frames[0];
 
   let x = 0;
+  let y = null;
   let velocity = config.speed;
+  let dragging = false;
 
   preloadFrames(config.frames);
 
+  makeDraggable(toy, container, {
+    onStart: () => {
+      dragging = true;
+    },
+    onMove: (nextX, nextY) => {
+      x = nextX;
+      y = nextY;
+    },
+    onEnd: () => {
+      dragging = false;
+    },
+  });
+
   animateFrames(toy, config.frames, config.frameDuration, (delta) => {
+    if (dragging) return;
+
     const maxX = Math.max(0, container.clientWidth - toy.offsetWidth);
+    const floorY = Math.max(0, container.clientHeight - toy.offsetHeight);
+
+    if (y === null) y = floorY;
 
     x = Math.min(x, maxX);
     x += velocity * delta;
@@ -204,11 +298,10 @@ function initToy(container) {
       velocity = config.speed;
     }
 
+    y = Math.min(y + TOY_FALL_SPEED * delta, floorY);
+
     toy.style.left = `${x}px`;
-    toy.style.top = `${Math.max(
-      0,
-      container.clientHeight - toy.offsetHeight,
-    )}px`;
+    toy.style.top = `${y}px`;
   });
 }
 

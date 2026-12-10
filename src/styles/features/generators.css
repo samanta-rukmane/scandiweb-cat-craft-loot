@@ -10,7 +10,8 @@
   object-fit: contain;
   image-rendering: pixelated;
 
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
   user-select: none;
 
   z-index: 0;
@@ -27,7 +28,8 @@
   object-fit: contain;
   image-rendering: pixelated;
 
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
   user-select: none;
 
   z-index: 2;
@@ -45,7 +47,8 @@
   object-fit: contain;
   image-rendering: pixelated;
 
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
   user-select: none;
 
   z-index: 1;
