@@ -59,7 +59,12 @@ export function initGenerators(onChange) {
     const price = el("div", "price");
     price.append(coin, el("span", "gen-cost"));
 
-    const button = el("button", "btn-primary gen-upgrade", "Upgrade");
+    const button = el("button", "btn-primary gen-upgrade");
+    const arrow = document.createElement("img");
+    arrow.src = assetUrl("/icons/arrow.svg");
+    arrow.alt = "";
+    arrow.classList.add("btn-arrow");
+    button.append(arrow, "Upgrade");
     button.type = "button";
     button.dataset.id = id;
 

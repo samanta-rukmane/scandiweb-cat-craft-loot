@@ -100,6 +100,9 @@
   position: absolute;
   bottom: 20px;
   left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
   padding: 8px 17px;
   transform: translateX(-50%);
@@ -109,6 +112,12 @@
   font-size: 11px;
   white-space: nowrap;
   pointer-events: none;
+}
+
+.scene-prompt img {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
 }
 
 .status-col {
@@ -533,5 +542,38 @@
   .daily-banner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+
+/* upgrade arrow icon */
+.btn-arrow {
+  width: 14px;
+  height: 12px;
+  image-rendering: pixelated;
+}
+
+.btn-primary:disabled .btn-arrow {
+  filter: brightness(0.55);
+}
+
+/* divider between the clicker card and the generators */
+.cards-row > .gen-card:first-child {
+  position: relative;
+}
+
+.cards-row > .gen-card:first-child::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: -9px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-soft);
+}
+
+@media (max-width: 1100px) {
+  .cards-row > .gen-card:first-child::after {
+    display: none;
   }
 }

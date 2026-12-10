@@ -40,24 +40,41 @@
 .floating-treat {
   position: absolute;
   z-index: 10;
-  color: #fdfdfd;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--raspberry);
+  font-family: var(--font-display);
   font-size: 22px;
-  font-weight: bold;
-  text-shadow:
-    1px 1px 2px #000,
-    0 0 6px rgb(255 209 102 / 40%);
+  font-weight: 700;
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
   animation: floatingTreat 1.2s ease-out forwards;
 }
 
+.floating-treat img {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+}
+
 .floating-treat.crit {
-  color: #ffb347;
-  font-size: 30px;
-  text-shadow:
-    1px 1px 2px #000,
-    0 0 10px rgb(255 140 0 / 70%);
+  color: var(--raspberry-dark);
+  box-shadow:
+    0 0 0 2px rgb(173 82 109 / 35%),
+    var(--shadow-card);
+  font-size: 26px;
+}
+
+.floating-treat.is-text {
+  padding: 8px 12px;
+  font-family: var(--font-ui);
+  font-size: 13px;
 }
 
 @keyframes floatingTreat {

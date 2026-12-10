@@ -23,6 +23,7 @@ export function renderMainStatus() {
 
   const skin = SKINS[state.equippedSkin] ?? SKINS.default;
   setText("equippedSkinLabel", `${formatName(skin.name)} · EQUIPPED`);
+  setText("scenePromptText", `Click ${formatName(skin.name)} to collect treats`);
   
   const badge = document.getElementById("equippedBadge");
   if (badge) badge.dataset.rarity = skin.rarity;
