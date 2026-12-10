@@ -56,7 +56,7 @@ initShop(render);
 initSkinsPage(render);
 initAchievementsPage(render);
 initCatAnimation();
-initUfoEvent(render);
+initUfoEvent();
 initContainerItems();
 initAdModal(render);
 initLootboxFlow(render);

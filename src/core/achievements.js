@@ -13,6 +13,12 @@ const STATS = {
   legendaryOwned: () =>
     state.ownedSkins.filter((id) => SKINS[id]?.rarity === "legendary").length,
   dailyStreak: () => state.dailyStreak,
+  backgroundsBought: () => Math.max(0, state.ownedBackgrounds.length - 1),
+  generatorLevels: () =>
+    Object.values(state.generators).reduce((sum, level) => sum + level, 0),
+  skillsLearned: () => state.skillTree.length,
+  secretOwned: () =>
+    state.ownedSkins.filter((id) => SKINS[id]?.rarity === "secret").length,
 };
 
 export function getStat(name) {
