@@ -40,17 +40,24 @@
 .floating-treat {
   position: absolute;
   z-index: 10;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  color: var(--raspberry);
+  gap: 5px;
+  color: #fff;
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow:
+    -2px 0 0 var(--cocoa),
+    2px 0 0 var(--cocoa),
+    0 -2px 0 var(--cocoa),
+    0 2px 0 var(--cocoa),
+    -1px -1px 0 var(--cocoa),
+    1px -1px 0 var(--cocoa),
+    -1px 1px 0 var(--cocoa),
+    1px 1px 0 var(--cocoa),
+    0 4px 0 rgb(75 56 54 / 35%);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -58,23 +65,33 @@
 }
 
 .floating-treat img {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgb(75 56 54 / 35%));
 }
 
 .floating-treat.crit {
-  color: var(--raspberry-dark);
-  box-shadow:
-    0 0 0 2px rgb(173 82 109 / 35%),
-    var(--shadow-card);
-  font-size: 26px;
+  font-size: 30px;
+  text-shadow:
+    -2px 0 0 var(--raspberry-dark),
+    2px 0 0 var(--raspberry-dark),
+    0 -2px 0 var(--raspberry-dark),
+    0 2px 0 var(--raspberry-dark),
+    -1px -1px 0 var(--raspberry-dark),
+    1px -1px 0 var(--raspberry-dark),
+    -1px 1px 0 var(--raspberry-dark),
+    1px 1px 0 var(--raspberry-dark),
+    0 4px 0 rgb(136 62 86 / 40%);
+}
+
+.floating-treat.crit img {
+  width: 26px;
+  height: 26px;
 }
 
 .floating-treat.is-text {
-  padding: 8px 12px;
-  font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 @keyframes floatingTreat {
