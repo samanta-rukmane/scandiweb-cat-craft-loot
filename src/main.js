@@ -29,6 +29,7 @@ import { initCustomCursor } from "./ui/customCursor.js";
 import { initSkillTreePage } from "./ui/skillTree/skillTreePage.js";
 import { initViews } from "./ui/views.js";
 import { initBoxPage } from "./ui/lootbox/boxPage.js";
+import { initSoundToggle } from "./ui/sound.js";
 
 import "./styles/index.css";
 load();
@@ -48,6 +49,7 @@ updateEnergy();
 
 // #############################INTERFACE INTIALIZATION######################
 initCustomCursor();
+initSoundToggle();
 initInstructions();
 initSaveTools();
 initClick(render);

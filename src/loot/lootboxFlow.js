@@ -10,6 +10,7 @@ import { showSkinReward } from "../ui/skins/skinReward.js";
 import { showLatestReward } from "../ui/lootbox/boxPage.js";
 import { assetUrl } from "../config/paths.js";
 import { notifyAchievements } from "../core/achievements.js";
+import { playSound } from "../ui/sound.js";
 
 const lootboxSound = new Audio(assetUrl("/sounds/lootbox.mp3"));
 lootboxSound.volume = 0.5;
@@ -82,10 +83,7 @@ export function initLootboxFlow(render) {
       showLatestReward(result);
 
       if (!result.duplicate) {
-        lootboxSound.currentTime = 0;
-        lootboxSound.play().catch((error) => {
-          console.warn("Could not play lootbox sound:", error);
-        });
+        playSound(lootboxSound);
 
         showSkinReward({
           ...skin,

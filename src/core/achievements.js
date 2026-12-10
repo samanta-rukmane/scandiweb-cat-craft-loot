@@ -3,6 +3,7 @@ import { ACHIEVEMENTS } from "../config/achievements.js";
 import { SKINS } from "../config/skins.js";
 import { showToast } from "../ui/toast.js";
 import { assetUrl } from "../config/paths.js";
+import { playSound } from "../ui/sound.js";
 
 const STATS = {
   totalClicks: () => state.stats.totalClicks,
@@ -74,9 +75,6 @@ export function notifyAchievements() {
     announced.add(achievement.id);
     showToast("Achievement unlocked!", achievement.name);
 
-    achievementSound.currentTime = 0;
-    achievementSound.play().catch((error) => {
-      console.warn("Could not play achievement sound:", error);
-    });
+    playSound(achievementSound);
   }
 }

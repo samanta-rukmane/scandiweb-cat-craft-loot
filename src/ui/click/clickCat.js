@@ -3,6 +3,7 @@ import { showClickEffect } from "./clickEffect.js";
 import { clickCat, buyClick } from "../../core/economy.js";
 import { notifyAchievements } from "../../core/achievements.js";
 import { assetUrl } from "../../config/paths.js";
+import { playSound } from "../sound.js";
 
 const catMeow = new Audio(assetUrl("/sounds/cat_meow.mp3"));
 catMeow.volume = 0.5;
@@ -20,11 +21,7 @@ export function initClick(render) {
 
       if (now - lastMeowTime >= 300) {
         lastMeowTime = now;
-        catMeow.currentTime = 0;
-
-        catMeow.play().catch((error) => {
-          console.warn("Could not play cat meow:", error);
-        });
+        playSound(catMeow);
       }
 
       const { amount, isCrit } = clickCat();

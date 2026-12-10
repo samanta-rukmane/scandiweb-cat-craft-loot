@@ -7,6 +7,8 @@
 @import "./components/button.css";
 @import "./components/modal.css";
 @import "./components/toast.css";
+@import "./components/toast.css";
+@import "./components/sound-button.css";
 
 /* 3. game parts */
 @import "./features/clicker.css";

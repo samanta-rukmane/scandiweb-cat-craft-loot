@@ -7,6 +7,7 @@ import {
 } from "../core/economy.js";
 import { assetUrl } from "../config/paths.js";
 import { initContainerItems } from "./container/containerItems.js";
+import { playSound } from "./sound.js";
 
 const list = document.getElementById("generatorList");
 
@@ -76,13 +77,7 @@ export function initGenerators(onChange) {
 
       const sound = generatorSounds[id];
 
-      if (sound) {
-        sound.currentTime = 0;
-
-        sound.play().catch((error) => {
-          console.warn("Could not play generator sound:", error);
-        });
-      }
+      if (sound) playSound(sound);
 
       initContainerItems();
 

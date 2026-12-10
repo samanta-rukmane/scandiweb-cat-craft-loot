@@ -1,0 +1,72 @@
+/* Header sound toggle */
+.hud-divider {
+  width: 1px;
+  height: 32px;
+  margin: 0 4px;
+  background: var(--border-soft);
+}
+
+.sound-btn {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+.sound-btn:hover {
+  background: var(--cream);
+}
+
+.sound-btn:focus-visible {
+  outline: 2px solid var(--raspberry);
+  outline-offset: 2px;
+}
+
+.sound-btn img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+.sound-btn.is-muted img {
+  opacity: 0.35;
+}
+
+.sound-btn.is-muted::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  left: 9px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--cocoa-muted);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 750px) {
+  .hud-divider {
+    display: none;
+  }
+
+  .sound-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sound-btn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sound-btn.is-muted::after {
+    right: 6px;
+    left: 6px;
+  }
+}
