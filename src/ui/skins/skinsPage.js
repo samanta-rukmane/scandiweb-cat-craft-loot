@@ -18,6 +18,7 @@ import { CRAFT_COST } from "../../config/balance.js";
 import { save } from "../../storage/save.js";
 import { showSkinReward } from "./skinReward.js";
 import { notifyAchievements } from "../../core/achievements.js";
+import { missingDust } from "../dustHint.js";
 
 const TABS = ["all", "common", "rare", "epic", "legendary", "secret"];
 
@@ -484,5 +485,10 @@ function makeDustButton(label, cost, variant = "btn-secondary") {
   button.append(icon);
 
   button.disabled = state.dust < cost;
+
+  if (button.disabled) {
+    button.title = `Need ${missingDust(cost)} more dust`;
+  }
+
   return button;
 }

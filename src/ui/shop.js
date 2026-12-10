@@ -3,6 +3,7 @@ import { save } from "../storage/save.js";
 import { BACKGROUNDS } from "../config/backgrounds.js";
 import { assetUrl } from "../config/paths.js";
 import { triggerUfoEvent } from "../events/ufoEvent.js";
+import { missingDust } from "./dustHint.js";
 
 let onChangeCallback = null;
 let lastSignature = "";
@@ -178,8 +179,12 @@ function buildButton(id, background, { owned, equipped }) {
   if (owned) {
     button.textContent = "Equip";
   } else {
-    button.textContent = "Buy background";
-    button.disabled = state.dust < background.price;
+    const missing = missingDust(background.price);
+
+    button.disabled = missing > 0;
+    button.textContent = missing > 0 ? `Need ${missing} more` : "Buy background";
+
+    if (missing > 0) button.title = `Need ${missing} more dust`;
   }
 
   button.addEventListener("click", () => chooseBackground(id, background));
