@@ -10,14 +10,13 @@ import { refreshShop } from "./shop.js";
 import { refreshAchievementsPage } from "./achievements/achievementsPage.js";
 import { refreshDailyPage } from "./daily/dailyPage.js";
 import { refreshSkillTreePage } from "./skillTree/skillTreePage.js";
+import { formatNumber } from "./formatNumber.js";
 
 export function render() {
-  document.getElementById("hudTreats").textContent = Math.floor(
-    state.treats,
-  ).toLocaleString("en-US");
+  document.getElementById("hudTreats").textContent = formatNumber(Math.floor(state.treats));
 
   document.getElementById("hudDust").textContent =
-    state.dust.toLocaleString("en-US");
+    formatNumber(Math.floor(state.dust));
 
   renderEnergyBar();
 
@@ -45,9 +44,7 @@ export function render() {
   const totalCpsElement = document.getElementById("totalCps");
 
   if (totalCpsElement) {
-    totalCpsElement.textContent = getCps().toLocaleString(undefined, {
-      maximumFractionDigits: 2,
-    });
+    totalCpsElement.textContent = formatNumber(getCps(), 2);
   }
   renderMainStatus();
   renderRageBar();

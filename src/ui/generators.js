@@ -8,6 +8,7 @@ import {
 import { assetUrl } from "../config/paths.js";
 import { initContainerItems } from "./container/containerItems.js";
 import { playSound } from "./sound.js";
+import { formatNumber } from "./formatNumber.js";
 
 const list = document.getElementById("generatorList");
 
@@ -121,9 +122,9 @@ export function renderGenerators() {
     const cost = getGeneratorCost(id);
 
     card.querySelector(".gen-level").textContent = `LV. ${level}`;
-    card.querySelector(".gen-cost").textContent = cost.toLocaleString();
+    card.querySelector(".gen-cost").textContent = formatNumber(cost);
     card.querySelector(".gen-rate").textContent =
-      `+${getGeneratorCps(id).toLocaleString(undefined, { maximumFractionDigits: 2 })} treats / sec`;
+      `+${formatNumber(getGeneratorCps(id), 2)} treats / sec`;
 
     button.disabled = state.treats < cost;
   }
