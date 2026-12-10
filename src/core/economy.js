@@ -142,7 +142,6 @@ export function getCps() {
 }
 
 
-// - ADD -
 export function craftSkin(id) {
   const skin = SKINS[id];
   const cost = CRAFT_COST[skin?.rarity];
@@ -193,4 +192,3 @@ export function buyFoundCat() {
   state.dust -= CAT_FIND_COST;
   return { ...result, id: pick.id };
 }
-// - - - -

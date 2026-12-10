@@ -38,8 +38,6 @@ if (import.meta.env.DEV) {
   window.debugGameState = state;
   window.debugSaveGame = save;
 }
-/* import { SKINS } from "./config/skins.js";
-state.ownedSkins = Object.keys(SKINS); */
 
 if (state.pendingReward) {
   claimReward();
@@ -55,9 +53,7 @@ initSaveTools();
 initClick(render);
 initGenerators(render);
 initShop(render);
-
 initSkinsPage(render);
-
 initAchievementsPage(render);
 initCatAnimation();
 initUfoEvent(render);
@@ -80,7 +76,6 @@ initGoldenCoinEvent();
 notifyAchievements();
 initMobileMenu();
 initViews();
-
 
 document
   .getElementById("exploreCollectionBtn")
