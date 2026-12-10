@@ -19,6 +19,7 @@ import { save } from "../../storage/save.js";
 import { showSkinReward } from "./skinReward.js";
 import { notifyAchievements } from "../../core/achievements.js";
 import { missingDust } from "../dustHint.js";
+import { getBonusLines } from "../skinBonusText.js";
 
 const TABS = ["all", "common", "rare", "epic", "legendary", "secret"];
 
@@ -215,6 +216,21 @@ function buildCard(skinId, skin, { owned, equipped, mystery }) {
   title.append(name, status);
   body.append(title);
 
+  const bonusLines = mystery ? [] : getBonusLines(skin);
+
+  if (bonusLines.length > 0) {
+    const list = document.createElement("ul");
+    list.classList.add("skin-bonuses");
+
+    for (const line of bonusLines) {
+      const item = document.createElement("li");
+      item.textContent = line;
+      list.append(item);
+    }
+
+    body.append(list);
+  }
+
   const action = buildAction(skinId, skin, owned, equipped);
   if (action) body.append(action);
 
@@ -410,7 +426,11 @@ function confirmCraft(skin, cost, kind = "craft") {
   const texts = {
     craft: {
       title: `Craft ${name}?`,
-      text: `Add ${name} to your collection for ${cost} dust.`,
+      text:
+        `Add ${name} to your collection for ${cost} dust.` +
+        (getBonusLines(skin).length > 0
+          ? ` Bonuses: ${getBonusLines(skin).join(", ")}.`
+          : ""),
       yes: "Craft",
       badge: `${skin.rarity} skin`,
       rarity: skin.rarity,

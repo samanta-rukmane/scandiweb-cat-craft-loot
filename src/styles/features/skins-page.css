@@ -180,6 +180,23 @@
   color: var(--green);
 }
 
+
+[data-view="skins"] .skin-bonuses {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-view="skins"] .skin-bonuses li {
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+
 [data-view="skins"] .skin-action {
   width: 100%;
   height: 36px;
